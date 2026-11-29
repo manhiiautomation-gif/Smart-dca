@@ -115,4 +115,9 @@ jobs:
     uses: ./.github/workflows/deploy-pages.yml
     with:
       skip_build: true
-      secrets: inherit
+    secrets: inherit
+    # NOTE: `secrets: inherit` MUST sit at JOB level (same indent as `uses:`).
+    # It was nested inside `with:` since Aug 22, passing an undeclared input
+    # "secrets" to deploy-pages.yml; GitHub's tightened reusable-workflow
+    # validation (since ~Sep 19) rejects that at startup -> startup_failure
+    # on every dispatch (runs #26 #27 #28) with no annotation.
