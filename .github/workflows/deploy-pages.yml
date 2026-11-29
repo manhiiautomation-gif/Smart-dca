@@ -36,6 +36,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
+      actions: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
@@ -50,6 +51,22 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Remove stale github-pages artifacts (rerun safety)
+        run: |
+          # Re-running a workflow re-uploads an artifact named "github-pages"
+          # under the same run_id; deploy-pages@v4 then hard-fails with
+          # "Multiple artifacts named github-pages were unexpectedly found
+          # ... Artifact count is 2". Delete leftovers from earlier attempts
+          # before uploading so the run always has exactly one.
+          ARTIDS=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --paginate --jq '.artifacts[] | select(.name == "github-pages") | .id' || true)
+          for id in $ARTIDS; do
+            echo "Deleting stale artifact $id"
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

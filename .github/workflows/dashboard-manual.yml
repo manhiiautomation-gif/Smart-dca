@@ -16,8 +16,6 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GH_PAT || github.token }}
 
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +51,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
+      actions: write
     uses: ./.github/workflows/deploy-pages.yml
     with:
       skip_build: true
