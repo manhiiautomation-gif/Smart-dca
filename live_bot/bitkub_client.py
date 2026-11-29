@@ -70,6 +70,26 @@ class BitkubClient:
             raise ValueError('Bitkub API response missing "result" key')
         return data
 
+    def _check_response_v4(self, resp, path: str = ''):
+        '''Check Bitkub V4 API response for application-level errors.
+
+        V4 returns structured codes instead of numeric "error":
+            {"code": "0", "message": "success", "data": ...}   ← success
+            {"code": "V1007-CW", "message": "..."}             ← actual error
+        Returns the parsed JSON body on success.
+        '''
+        resp.raise_for_status()
+        data = resp.json()
+        if isinstance(data, dict):
+            code = str(data.get('code', '0'))
+            if code != '0':
+                raise RuntimeError(
+                    f'Bitkub V4 API error {code}: {data.get("message", "Unknown error")} (path: {path})'
+                )
+            if 'data' not in data:
+                raise ValueError('Bitkub V4 API response missing "data" key')
+        return data
+
     def _retry_request(self, func, max_retries=3, base_delay=1.0, label='BITKUB'):
         '''Execute an API request with exponential backoff retry.
 
@@ -293,30 +313,33 @@ class BitkubClient:
         return result
 
     def get_balances(self) -> dict:
-        '''Get wallet balances via /api/v3/market/wallet (POST, auth required).
+        '''Get wallet balances via GET /api/v4/wallet/balances (auth required).
 
-        Bitkub response format:
-            {"error": 0, "result": {"THB": 188379.27, "BTC": 8.90397323}}
-        Values are flat numbers, NOT nested dicts.
+        Bitkub REMOVED the old POST /api/v3/market/wallet endpoint
+        (https://api.bitkub.com/docs/changelog — migrate to
+        GET /api/v4/wallet/balances / GET /api/v4/wallet/assets).
+
+        V4 response format:
+            {"code": "0", "message": "success", "data": [
+                {"currency": "BTC", "available": "1000", "reserved": "100", "total": "1100"},
+                {"currency": "THB", "available": "10", "reserved": "10", "total": "20"}]}
+        'available' is the spendable balance (what the v3 wallet returned).
         Returns {'BTC': float, 'THB': float}.
         '''
-        path = '/api/v3/market/wallet'
-        body = '{}'
-        headers = self._auth_headers('POST', path, body=body)
+        path = '/api/v4/wallet/balances'
+        headers = self._auth_headers('GET', path)
         resp = self._retry_request(
-            lambda: requests.post(
-                f'{self.BASE_URL}{path}', headers=headers, data=body, timeout=10
+            lambda: requests.get(
+                f'{self.BASE_URL}{path}', headers=headers, timeout=10
             ), label='BITKUB-wallet'
         )
-        data = self._check_response(resp, path)
-        result_data = data.get('result', data)
-        # Bitkub wallet returns flat numbers: {"BTC": 8.9, "THB": 188379.27}
-        btc = result_data.get('BTC', 0)
-        thb = result_data.get('THB', 0)
-        return {
-            'BTC': float(btc) if not isinstance(btc, dict) else float(btc.get('available', 0)),
-            'THB': float(thb) if not isinstance(thb, dict) else float(thb.get('available', 0)),
-        }
+        data = self._check_response_v4(resp, path)
+        balances = {}
+        for item in data.get('data', []) or []:
+            cur = item.get('currency')
+            if cur in ('BTC', 'THB'):
+                balances[cur] = float(item.get('available', 0) or 0)
+        return {'BTC': balances.get('BTC', 0.0), 'THB': balances.get('THB', 0.0)}
 
     def market_buy(self, thb_amount: float) -> dict:
         '''Market buy BTC with THB.
