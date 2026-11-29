@@ -3,22 +3,20 @@ name: Dashboard Action
 on:
   workflow_dispatch:
     inputs:
+      # NOTE: changed from `type: choice` to `type: string` on 2026-11-29.
+      # Every dispatch of this workflow since Sep 19 ended in startup_failure
+      # (runs #26 #27 #28) with no annotation from GitHub; the identical
+      # dashboard-manual.yml (string input) runs fine. choice inputs were the
+      # only structural difference. Values are validated in handle_action.
       action:
-        description: 'Action'
+        description: 'Action (update | kill | resume)'
         required: true
-        type: choice
-        options:
-          - update
-          - kill
-          - resume
+        type: string
       exchange:
-        description: 'Exchange for update action'
+        description: 'Exchange for update action (bitkub | binance)'
         required: false
-        type: choice
+        type: string
         default: 'bitkub'
-        options:
-          - bitkub
-          - binance
       reason:
         description: 'Kill reason (for kill action)'
         required: false
