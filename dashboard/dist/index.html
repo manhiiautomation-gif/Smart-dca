@@ -345,25 +345,25 @@
             <div class="card-title">Portfolio Summary</div>
             <div class="metric">
                 <div class="metric-label">Portfolio Value</div>
-                <div class="metric-value hero green num-mono">110,335.53 <small style="font-size:0.7em;opacity:0.7;">THB</small></div>
+                <div class="metric-value hero green num-mono">110,277.84 <small style="font-size:0.7em;opacity:0.7;">THB</small></div>
             </div>
             
             <div class="metric">
                 <div class="metric-label">BTC Holdings</div>
                 <div class="metric-value blue num-mono">0.048405 BTC</div>
-                <div class="metric-sub">96,329.56 THB</div>
+                <div class="metric-sub">96,271.87 THB</div>
             </div>
             <div class="metric">
                 <div class="metric-label">Cash Balance</div>
                 <div class="metric-value">14,005.97 THB</div>
             </div>
             <div class="metric" style="margin-top:-4px;"><div class="metric-label">Avg Buy Price</div><div class="metric-value dim" style="font-size:0.95rem;">2,477,429.40 THB</div></div>
-            <div class="metric" style="margin-top:-4px;"><div class="metric-label">Unrealized P&L</div><div class="metric-value red" style="font-size:0.95rem;">-23,590.09 THB (-82.0%)</div></div>
+            <div class="metric" style="margin-top:-4px;"><div class="metric-label">Unrealized P&L</div><div class="metric-value red" style="font-size:0.95rem;">-23,647.78 THB (-82.2%)</div></div>
             <div class="metric" style="margin-top:-4px;"><div class="metric-label">Avg Buy Size</div><div class="metric-value dim" style="font-size:0.95rem;">309.46 THB/trade</div></div>
             <div class="grid grid-2" style="margin-top:12px; gap:8px;">
                 <div class="metric">
                     <div class="metric-label">ROI (ตลอดกาล)</div>
-                    <div class="metric-value green">+234.7%</div>
+                    <div class="metric-value green">+234.5%</div>
                 </div>
                 <div class="metric">
                     <div class="metric-label">Total Invested</div>
@@ -406,7 +406,7 @@
                 </div>
                 <div class="ind-item">
                     <span class="label">ราคา BTC ตอนนี้</span>
-                    <span class="val num-mono">1,990,079.96 THB</span>
+                    <span class="val num-mono">1,988,888.00 THB</span>
                 </div>
                 <!-- U11: Next Run -->
                 <div class="ind-item">
@@ -460,7 +460,7 @@
                 </div>
                 <div class="ind-item">
                     <span class="label">SOPR</span>
-                    <span class="val">0.724 <small class="tag neutral sopr-src">MVRV-proxy</small></span>
+                    <span class="val">0.723 <small class="tag neutral sopr-src">MVRV-proxy</small></span>
                 </div>
                 <div class="ind-item">
                     <span class="label">SMA 200</span>
@@ -546,7 +546,7 @@
 
     <!-- Row 3b: Indicator History Charts (B22) -->
     <div class="card" style="margin-bottom:16px;">
-        <div class="card-title">Indicator History (last 0 days)</div>
+        <div class="card-title">Indicator History (last 1 days)</div>
         <div class="ind-charts-grid" id="ihCharts">
             <div class="ih-chart-box"><div id="ihChartPrice"></div></div>
             <div class="ih-chart-box"><div id="ihChartMvrv"></div></div>
@@ -720,7 +720,7 @@
 
     <!-- Footer -->
     <div class="footer">
-        Phoenix v5.1 DCA Bot | Generated: 2026-11-29 10:34 | Auto-refresh: 5 min | <a href="https://github.com/manhiiautomation-gif/Smart-dca" target="_blank" style="color:var(--blue);text-decoration:none;">GitHub</a>
+        Phoenix v5.1 DCA Bot | Generated: 2026-11-29 10:44 | Auto-refresh: 5 min | <a href="https://github.com/manhiiautomation-gif/Smart-dca" target="_blank" style="color:var(--blue);text-decoration:none;">GitHub</a>
     </div>
 
     <script>
@@ -894,7 +894,7 @@
             if (isAlive) {
                 title.textContent = 'Kill Bot?';
                 msg.innerHTML = '⚠️ ก่อน Kill:<br>' +
-                    '• กำลังถือ: <b>' + '0.05' + ' BTC</b> (~' + '96,329.56' + ' THB)<br>' +
+                    '• กำลังถือ: <b>' + '0.05' + ' BTC</b> (~' + '96,271.87' + ' THB)<br>' +
                     '• ถ้าราคาเปลี่ยน จะไม่มี auto-sell<br>' +
                     '• ต้อง Resume ด้วยมือเท่านั้น';
                 input.value = '';
@@ -973,7 +973,7 @@
 
         // U9: Freshness badge — shows relative time since generation
         (function() {
-            var genTime = 1795948445 * 1000;
+            var genTime = 1795949090 * 1000;
             var el = document.getElementById('freshness');
             if (!el) return;
             function update() {
@@ -993,7 +993,7 @@
     <script>
         (function() {
             var dates = ["2026-08-22 20:37", "2026-08-23 20:37", "2026-08-24 20:56", "2026-08-26 10:41", "2026-08-29 07:47", "2026-08-30 02:33", "2026-08-31 02:33", "2026-09-01 12:23", "2026-09-02 11:50", "2026-09-03 11:48", "2026-09-05 11:52", "2026-09-06 11:54", "2026-09-07 11:59", "2026-09-08 11:56", "2026-09-09 11:56", "2026-09-10 11:58", "2026-09-11 11:55", "2026-09-12 11:48", "2026-09-13 12:04", "2026-09-14 12:12", "2026-09-15 12:06", "2026-09-16 12:01", "2026-09-17 12:04", "2026-09-18 11:56", "2026-09-19 11:49", "2026-09-20 12:06", "2026-09-21 12:11", "2026-09-22 12:12", "2026-09-23 11:57", "2026-09-24 12:07", "2026-09-25 12:09", "2026-09-26 12:13", "2026-09-27 12:29", "2026-09-28 12:38", "2026-09-29 12:56", "2026-09-30 12:46", "2026-10-01 13:15", "2026-10-02 12:56", "2026-10-03 12:31", "2026-10-04 13:06", "2026-10-05 12:59", "2026-10-06 13:37", "2026-10-07 13:14", "2026-10-08 13:23", "2026-10-09 13:25", "2026-10-10 13:07", "2026-10-11 13:04", "2026-10-12 13:15", "2026-10-13 13:56", "2026-10-14 12:08", "2026-10-15 11:56", "2026-10-16 11:46", "2026-10-17 11:45", "2026-10-18 11:51", "2026-10-19 11:59", "2026-10-20 12:04", "2026-10-21 12:05", "2026-10-22 12:07", "2026-10-23 12:07", "2026-10-24 11:51", "2026-10-25 12:01", "2026-10-26 12:04", "2026-10-27 12:20", "2026-10-28 12:59", "2026-10-29 13:06", "2026-10-30 13:07", "2026-10-31 13:01", "2026-11-01 13:32", "2026-11-02 13:32", "2026-11-03 14:03", "2026-11-04 13:46", "2026-11-05 14:07", "2026-11-06 14:06", "2026-11-07 13:18", "2026-11-08 13:25", "2026-11-09 13:57", "2026-11-10 14:34", "2026-11-11 13:52", "2026-11-12 14:28", "2026-11-13 13:59", "2026-11-14 13:49", "2026-11-15 13:53", "2026-11-16 13:56", "2026-11-17 15:13", "2026-11-18 14:47", "2026-11-19 14:42", "2026-11-20 14:34", "2026-11-21 14:30", "2026-11-22 14:11", "2026-11-23 14:57", "2026-11-24 17:10", "2026-11-25 15:55", "2026-11-26 15:41", "2026-11-29"];
-            var values = [-41.65, -84.19, -129.07, -174.98, -197.62, -220.7, -277.46, -325.28, -371.2, -415.76, -439.76, -488.57, -517.68, -563.91, -611.15, -656.84, -700.94, -745.2, -789.39, -843.64, -889.29, -974.22, -1062.21, -1152.72, -1256.09, -1307.06, -1370.52, -1430.2, -1492.7, -1551.23, -1609.87, -1667.84, -1726.64, -1795.14, -1853.11, -1911.02, -1970.52, -2032.56, -2092.38, -2152.68, -2227.22, -2288.51, -2348.29, -2405.51, -2461.66, -2518.42, -2575.99, -2646.41, -2705.18, -2763.18, -2817.73, -2872.89, -2927.04, -2981.5, -3049.26, -3104.64, -3161.73, -3218.83, -3274.25, -3328.43, -3437.11, -3563.85, -3668.1, -3776.65, -3882.26, -3931.99, -4025.92, -4122.97, -4240.32, -4331.28, -4427.75, -4532.38, -4617.91, -4705.68, -4792.9, -4888.9, -4969.89, -5047.63, -5126.79, -5186.49, -5264.79, -5320.42, -5387.2, -5440.41, -5494.93, -5541.05, -5569.36, -5569.39, -5579.15, -5615.5, -5629.36, -5639.02, -5661.48, 110335.53];
+            var values = [-41.74, -84.38, -129.35, -175.35, -198.04, -221.17, -278.03, -325.94, -371.96, -416.61, -440.66, -489.56, -518.73, -565.05, -612.38, -658.16, -702.35, -746.7, -790.99, -845.35, -891.09, -976.21, -1064.39, -1155.08, -1258.64, -1309.69, -1373.25, -1433.02, -1495.61, -1554.22, -1612.95, -1671.0, -1729.89, -1798.48, -1856.54, -1914.53, -1974.12, -2036.25, -2096.15, -2156.53, -2231.17, -2292.55, -2352.41, -2409.71, -2465.95, -2522.79, -2580.45, -2650.97, -2709.82, -2767.91, -2822.55, -2877.79, -2932.03, -2986.58, -3054.44, -3109.91, -3167.09, -3224.27, -3279.77, -3334.05, -3442.89, -3569.85, -3674.28, -3783.01, -3888.79, -3938.61, -4032.72, -4129.95, -4247.51, -4338.66, -4435.31, -4540.12, -4625.84, -4713.8, -4801.21, -4897.43, -4978.62, -5056.55, -5135.91, -5195.81, -5274.42, -5330.38, -5397.55, -5451.08, -5505.92, -5552.38, -5581.03, -5581.42, -5591.54, -5628.29, -5642.51, -5652.52, -5675.33, 110277.84];
             var types = ["buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "buy", "current"];
 
             if (dates.length === 0) {
@@ -1080,12 +1080,12 @@
         // B22: Indicator History Charts (built via _build_indicator_charts_js)
                 // B22: Indicator History Charts
         (function() {
-            var ihDates = [];
-            var ihPrice = [];
-            var ihMvrv = [];
-            var ihRsi = [];
-            var ihSopr = [];
-            var ihNupl = [];
+            var ihDates = ["2026-11-29"];
+            var ihPrice = [1988888.0];
+            var ihMvrv = [1.12];
+            var ihRsi = [35.5];
+            var ihSopr = [0.723];
+            var ihNupl = [0.107];
 
             if (ihDates.length < 2) {
                 var box = document.getElementById('ihCharts');
