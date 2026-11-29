@@ -19,6 +19,14 @@ on:
 # generate the dashboard before calling this workflow.
 # A stray push trigger was regenerating dashboard from stale
 # committed files, overwriting the live-updated version.
+#
+# FIX 2026-11-29: deploy-pages@v4 intermittently fails with
+# "No artifacts named github-pages were found for this workflow run"
+# even though the artifact WAS uploaded (run #314, #317, #319, #322, #327).
+# The error's own hint: "Fetching artifact metadata failed. Is githubstatus.com
+# reporting issues with API requests, Pages, or Actions?"
+# -> transient GitHub API blip / artifact-listing eventual consistency.
+# Mitigation: attempt 1 with continue-on-error, wait 45s, retry once.
 
 jobs:
   deploy:
@@ -30,7 +38,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +56,18 @@ jobs:
         with:
           path: dashboard/dist
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages (attempt 1)
         id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before deploy retry
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          echo "Deploy attempt 1 failed (transient GitHub API error). Waiting 45s before retry..."
+          sleep 45
+
+      - name: Deploy to GitHub Pages (attempt 2)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
