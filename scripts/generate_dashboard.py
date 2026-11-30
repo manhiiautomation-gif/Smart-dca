@@ -175,16 +175,15 @@ def generate_dashboard(state_path='live_bot/state.json',
     portfolio_series = []
     if trade_log and current_price > 0:
         running_btc = 0.0
-        net_cash_out = 0.0
         for trade in trade_log:
             if trade['type'] == 'buy':
                 running_btc += trade['btc']
-                net_cash_out += trade['amount']  # fee embedded (less BTC received)
             else:
                 running_btc -= trade['btc']
-                net_cash_out -= trade['amount']  # amount is already net of fees for Bitkub sells
-            # Value BTC at current price (realistic P&L)
-            pv = running_btc * current_price - net_cash_out
+            # Value of accumulated BTC at that date's own market price
+            # (consistent value series — a P&L series must not mix with
+            # the absolute-value 'current' snapshot point)
+            pv = running_btc * trade['price']
             portfolio_series.append({
                 'date': trade['date'],
                 'value': round(pv, 2),
@@ -603,7 +602,7 @@ def _build_indicator_charts_js(ih_dates, ih_price, ih_mvrv, ih_rsi, ih_sopr, ih_
                     lineStyle: { color: '#58a6ff', width: 2 },
                     areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: 'rgba(88,166,255,0.15)' }, { offset: 1, color: 'rgba(88,166,255,0.01)' }] } },
                     itemStyle: { color: '#58a6ff' },
-                    markLine: { data: [{ yAxis: 1.0, lineStyle: { color: '#f8514980', type: 'dashed' }, label: { show: true, formatter: 'MVRV=1', color: '#f8514980', fontSize: 9 } }], [{ yAxis: 2.0, lineStyle: { color: '#d2992280', type: 'dashed' }, label: { show: true, formatter: 'MVRV=2', color: '#d2992280', fontSize: 9 } }] }
+                    markLine: { data: [{ yAxis: 1.0, lineStyle: { color: '#f8514980', type: 'dashed' }, label: { show: true, formatter: 'MVRV=1', color: '#f8514980', fontSize: 9 } }, { yAxis: 2.0, lineStyle: { color: '#d2992280', type: 'dashed' }, label: { show: true, formatter: 'MVRV=2', color: '#d2992280', fontSize: 9 } }] }
                 }]
             }));
             window.addEventListener('resize', function() { mvrvChart.resize(); });
@@ -1709,6 +1708,7 @@ def build_html(**kw) -> str:
 
     <!-- ECharts -->
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script>if (typeof echarts === 'undefined') {{ document.write('<script src="https://unpkg.com/echarts@5/dist/echarts.min.js"><' + '/script>'); }}</script>
     <script>
         (function() {{
             var dates = {chart_dates};
