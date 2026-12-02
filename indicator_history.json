@@ -972,5 +972,34 @@
       "monday_boost": 1.0,
       "in_dca_window": true
     }
+  },
+  {
+    "date": "2026-12-02 10:53",
+    "price": 2032575.81,
+    "mvrv": 1.128,
+    "mvrv_source": "embedded",
+    "mvrv_pct": 0.03,
+    "mvrv_z": -1.53,
+    "mvrv_z_source": "embedded-365d",
+    "rsi": 35.5,
+    "macd_h": -17532.6561,
+    "nupl": 0.113,
+    "sopr": 0.741,
+    "sopr_source": "proxy-sma14",
+    "sma_200": 2485893.57,
+    "sma_365": 2620714.93,
+    "macd_bear": false,
+    "macd_declining": false,
+    "rsi_divergence": false,
+    "ath": 4234650.6,
+    "sell_score": 0,
+    "path_taken": "none",
+    "in_bear": true,
+    "cooldown": 0,
+    "realized_price": 1802408.27,
+    "lth_realized_price": 2253010.34,
+    "lth_source": "proxy-rp*dynamic",
+    "rp_source": "mvrv-derived",
+    "refreshed": true
   }
 ]
