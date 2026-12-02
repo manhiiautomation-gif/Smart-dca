@@ -1,12 +1,966 @@
 [
-  {
-    "date": "2026-12-02 10:45",
-    "type": "buy",
-    "amount": 600.0,
-    "btc": 0.00029552,
-    "price": 2030289.94,
-    "fee": 0.0,
-    "dry_run": false,
-    "reserve": 0.0
-  }
+ {
+  "date": "2026-08-22 20:37",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.957e-05,
+  "price": 2513588.6,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-23 20:37",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.912e-05,
+  "price": 2527820.13,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-24 20:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.795e-05,
+  "price": 2565875.22,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-26 10:41",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.743e-05,
+  "price": 2583089.58,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-29 07:47",
+  "type": "buy",
+  "amount": 100.0,
+  "btc": 3.887e-05,
+  "price": 2572841.58,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-30 02:33",
+  "type": "buy",
+  "amount": 100.0,
+  "btc": 3.865e-05,
+  "price": 2587132.51,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-08-31 02:33",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 9.208e-05,
+  "price": 2606299.52,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-09-01 12:23",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.647e-05,
+  "price": 2615489.81,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-02 11:50",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.742e-05,
+  "price": 2583218.33,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-03 11:48",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.811e-05,
+  "price": 2560500.0,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-05 11:52",
+  "type": "buy",
+  "amount": 100.0,
+  "btc": 3.819e-05,
+  "price": 2618250.01,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-06 11:54",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.597e-05,
+  "price": 2632702.2,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-07 11:59",
+  "type": "buy",
+  "amount": 120.0,
+  "btc": 4.567e-05,
+  "price": 2627568.01,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-09-08 11:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.727e-05,
+  "price": 2588189.0,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-09 11:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.676e-05,
+  "price": 2605638.02,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-10 11:58",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.754e-05,
+  "price": 2579333.5,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-11 11:55",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.834e-05,
+  "price": 2552860.03,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-12 11:48",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.826e-05,
+  "price": 2555554.65,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-13 12:04",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.829e-05,
+  "price": 2554753.59,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-14 12:12",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 9.334e-05,
+  "price": 2571175.55,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-09-15 12:06",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.756e-05,
+  "price": 2578784.88,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-16 12:01",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015832,
+  "price": 2526565.32,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-17 12:04",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015678,
+  "price": 2551279.55,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-18 11:56",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015552,
+  "price": 2572062.31,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-19 11:49",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014905,
+  "price": 2683733.93,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-20 12:06",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.489e-05,
+  "price": 2670559.9,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-21 12:11",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 8.871e-05,
+  "price": 2705413.75,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-09-22 12:12",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.051e-05,
+  "price": 2836504.17,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-23 11:57",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 6.909e-05,
+  "price": 2894879.99,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-24 12:07",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.109e-05,
+  "price": 2813168.09,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-25 12:09",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.103e-05,
+  "price": 2815600.0,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-26 12:13",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.137e-05,
+  "price": 2802114.89,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-27 12:29",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.095e-05,
+  "price": 2818999.99,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-28 12:38",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 8.618e-05,
+  "price": 2784950.65,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-09-29 12:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.137e-05,
+  "price": 2802318.66,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-09-30 12:46",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.14e-05,
+  "price": 2801192.11,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-01 13:15",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.06e-05,
+  "price": 2832914.47,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-02 12:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 6.932e-05,
+  "price": 2885000.21,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-03 12:31",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.044e-05,
+  "price": 2839124.55,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-04 13:06",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.02e-05,
+  "price": 2849097.71,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-05 12:59",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 8.314e-05,
+  "price": 2886611.09,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-10-06 13:37",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 6.97e-05,
+  "price": 2869339.68,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-07 13:14",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.046e-05,
+  "price": 2838649.48,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-08 13:23",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.175e-05,
+  "price": 2787456.46,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-09 13:25",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.228e-05,
+  "price": 2766959.74,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-10 13:07",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.198e-05,
+  "price": 2778470.77,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-11 13:04",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.157e-05,
+  "price": 2794478.97,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-12 13:15",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 8.521e-05,
+  "price": 2816641.34,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-10-13 13:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.097e-05,
+  "price": 2817958.05,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-14 12:08",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.135e-05,
+  "price": 2802977.28,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-15 11:56",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.309e-05,
+  "price": 2736344.63,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-16 11:46",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.278e-05,
+  "price": 2747939.08,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-17 11:45",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.329e-05,
+  "price": 2729044.1,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-18 11:51",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.313e-05,
+  "price": 2734808.08,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-19 11:59",
+  "type": "buy",
+  "amount": 240.0,
+  "btc": 8.655e-05,
+  "price": 2772824.19,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-10-20 12:04",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.267e-05,
+  "price": 2752101.24,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-21 12:05",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.181e-05,
+  "price": 2785029.83,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-22 12:07",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.181e-05,
+  "price": 2785135.6,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-23 12:07",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.265e-05,
+  "price": 2752877.41,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-24 11:51",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.327e-05,
+  "price": 2729658.13,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-25 12:01",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014639,
+  "price": 2732516.67,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-26 12:04",
+  "type": "buy",
+  "amount": 480.0,
+  "btc": 0.00017751,
+  "price": 2704077.09,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-10-27 12:20",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014861,
+  "price": 2691676.72,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-28 12:59",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014645,
+  "price": 2731357.84,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-29 13:06",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014793,
+  "price": 2704001.71,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-30 13:07",
+  "type": "buy",
+  "amount": 200.0,
+  "btc": 7.551e-05,
+  "price": 2648780.98,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-10-31 13:01",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.0001538,
+  "price": 2600749.07,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-01 13:32",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015223,
+  "price": 2627641.87,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-02 13:32",
+  "type": "buy",
+  "amount": 480.0,
+  "btc": 0.00018223,
+  "price": 2634070.95,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-11-03 14:03",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015529,
+  "price": 2575877.99,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-04 13:46",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015252,
+  "price": 2622662.05,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-05 14:07",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00014842,
+  "price": 2694999.83,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-06 14:06",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015802,
+  "price": 2531385.43,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-07 13:18",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015689,
+  "price": 2549523.28,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-08 13:25",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00015717,
+  "price": 2545000.0,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-09 13:57",
+  "type": "buy",
+  "amount": 480.0,
+  "btc": 0.00019296,
+  "price": 2487624.92,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-11-10 14:34",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.0001603,
+  "price": 2495329.2,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-11 13:52",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00016193,
+  "price": 2470197.75,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-12 14:28",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.00016122,
+  "price": 2481086.72,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-13 13:59",
+  "type": "buy",
+  "amount": 400.0,
+  "btc": 0.000171,
+  "price": 2339218.31,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-14 13:49",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00026215,
+  "price": 2288808.34,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-15 13:53",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00027354,
+  "price": 2193460.44,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-16 13:56",
+  "type": "buy",
+  "amount": 720.0,
+  "btc": 0.00032824,
+  "price": 2193484.68,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-11-17 15:13",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00027476,
+  "price": 2183691.58,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-18 14:47",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.0002741,
+  "price": 2188951.17,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-19 14:42",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00027832,
+  "price": 2155792.92,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-20 14:34",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00028727,
+  "price": 2088659.88,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-21 14:30",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00030148,
+  "price": 1990166.95,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-22 14:11",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00029659,
+  "price": 2023022.31,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-23 14:57",
+  "type": "buy",
+  "amount": 720.0,
+  "btc": 0.00034353,
+  "price": 2095882.59,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-11-24 17:10",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00029453,
+  "price": 2037153.97,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-25 15:55",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00029664,
+  "price": 2022675.27,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-26 15:41",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00029021,
+  "price": 2067461.92,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ },
+ {
+  "date": "2026-11-30 15:48",
+  "type": "buy",
+  "amount": 720.0,
+  "btc": 0.00035697,
+  "price": 2016957.39,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0,
+  "monday_boost": 1.2
+ },
+ {
+  "date": "2026-12-02 10:45",
+  "type": "buy",
+  "amount": 600.0,
+  "btc": 0.00029552,
+  "price": 2030289.94,
+  "fee": 0.0,
+  "dry_run": false,
+  "reserve": 0.0
+ }
 ]

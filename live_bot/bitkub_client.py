@@ -64,8 +64,18 @@ class BitkubClient:
         data = resp.json()
         if isinstance(data, dict) and data.get('error', 0) != 0:
             err_code = data['error']
-            err_msg = data.get('message', 'Unknown error')
-            raise RuntimeError(f'Bitkub API error {err_code}: {err_msg} (path: {path})')
+            err_msg = data.get('message') or ''
+            hint = ''
+            if not err_msg:
+                # e.g. undocumented codes like 60 (12/2026 incident): Bitkub
+                # rejected every place-bid with {"error": 60} and no message
+                # while reads kept working. Often transient on their side;
+                # if it persists, check API key trade permission / account
+                # status (KYC, suspension) in the Bitkub app.
+                hint = (' (Bitkub sent no description — undocumented code; '
+                        'often transient on Bitkub side; if it persists, check '
+                        'API key trade permission and account status)')
+            raise RuntimeError(f'Bitkub API error {err_code}: {err_msg or "no message"}{hint} (path: {path})')
         if isinstance(data, dict) and 'result' not in data:
             raise ValueError('Bitkub API response missing "result" key')
         return data

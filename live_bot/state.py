@@ -309,11 +309,21 @@ def append_trade_log(log_path: str, trade_type: str, amount: float,
 def clear_trade_log(log_path: str):
     """Clear all entries from the trade log. Atomic write with exclusive lock (H4).
 
-    Used during D3 (dry-run → live transition) to remove contaminated dry-run
-    entries so the dashboard only shows live trades.
+    Used during D3 (dry-run → live transition) when there is no live history
+    to preserve. See also write_trade_log().
     """
     _atomic_json_write(log_path, [])
     print('[STATE] Trade log cleared (D3: dry-run → live transition).')
+
+
+def write_trade_log(log_path: str, entries: list):
+    """Overwrite the trade log with the given entries. Atomic write.
+
+    Used by the D3 sanitiser to keep live entries while dropping dry-run
+    ones, instead of wiping the whole history.
+    """
+    _atomic_json_write(log_path, entries, max_entries=_MAX_TRADE_LOG_ENTRIES)
+    print(f'[STATE] Trade log rewritten ({len(entries)} entries).')
 
 
 # ── B18: Indicator History ─────────────────────────────────────────────

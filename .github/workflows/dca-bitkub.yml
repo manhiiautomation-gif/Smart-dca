@@ -125,6 +125,10 @@ jobs:
 
       - name: Commit state and trade data (critical)
         run: |
+          if [ "${{ steps.dr.outputs.val }}" = "true" ]; then
+            echo "Dry run — skipping state/trade commit (keeps virtual data off origin)"
+            exit 0
+          fi
           git config user.name "Phoenix Bot"
           git config user.email "phoenix-bot@users.noreply.github.com"
           git add live_bot/state.json live_bot/_mvrv_history.py trade_log.json indicator_history.json \
@@ -136,7 +140,7 @@ jobs:
             for i in 1 2 3; do
               git rebase --abort 2>/dev/null || true
               git commit -m "bot: state update $(date -u +%Y-%m-%d\ %H:%M\ UTC)" && \
-              git pull --rebase && \
+              git pull --rebase --autostash && \
               git push && \
               { git stash pop 2>/dev/null || true; } && \
               break || \
@@ -154,6 +158,10 @@ jobs:
         if: always() && steps.gen_dash.outcome == 'success'
         id: commit_dash
         run: |
+          if [ "${{ steps.dr.outputs.val }}" = "true" ]; then
+            echo "Dry run — skipping dashboard commit (keeps virtual portfolio off origin)"
+            exit 0
+          fi
           git config user.name "Phoenix Bot"
           git config user.email "phoenix-bot@users.noreply.github.com"
           git add dashboard/dist/index.html 2>/dev/null
@@ -163,7 +171,7 @@ jobs:
             for i in 1 2 3; do
               git rebase --abort 2>/dev/null || true
               git commit -m "bot: dashboard $(date -u +%Y-%m-%d\ %H:%M\ UTC)" && \
-              git pull --rebase && \
+              git pull --rebase --autostash && \
               git push && \
               break || \
               { sleep 10; }

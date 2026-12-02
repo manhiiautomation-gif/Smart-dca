@@ -559,33 +559,47 @@ def run_daily(exchange, bot_state: dict, dry_run: bool = False,
         bot_state['run_count'] += 1
         return bot_state
 
-    # ── 0c. Dry-run → Live transition reset (D3) ──
-    # When transitioning from dry-run to first live run, reset all
-    # counters and metrics that were contaminated by dry-run data.
-    # This prevents phantom invested/BTC/count values on the dashboard.
+    # ── 0c. Dry-run → Live transition sanitiser (D3, rev2) ──
+    # When transitioning from dry-run to a live run, dry-run artifacts may be
+    # present (a virtual trade entry in trade_log.json + counters that mixed
+    # virtual amounts). Strip ONLY dry-run entries and rebuild the counters
+    # from the remaining LIVE entries (source of truth). Never wipe live
+    # history — the old full-reset destroyed months of real trades.
     if not dry_run and bot_state.get('last_dry_run') is True:
-        print('[BOT] D3: Dry-run → Live transition detected. Resetting contaminated state.')
-        for _key in ('total_invested', 'adjusted_invested', 'total_sell_proceeds',
-                     'total_btc_bought', 'total_btc_sold', 'cumulative_fees',
-                     'peak_value', 'max_drawdown', 'sell_proceeds_reserve',
-                     'dry_run_sell_proceeds', 'total_reserve_injected'):
-            bot_state[_key] = 0.0 if isinstance(bot_state.get(_key, 0), (int, float)) else None
-        for _key in ('buy_count', 'sell_count'):
-            bot_state[_key] = 0
-        bot_state['last_trade_date'] = ''
-        bot_state['last_sell_date'] = ''
-        bot_state['realized_price'] = None
-        bot_state['lth_realized_price'] = None
+        print('[BOT] D3: Dry-run → Live transition detected. Sanitising state.')
+        try:
+            _log = state_mod.load_trade_log(trade_log_path)
+            _live = [t for t in _log if t.get('dry_run') is False]
+            if _live:
+                _buys = [t for t in _live if t['type'] == 'buy']
+                _sells = [t for t in _live if t['type'] == 'sell']
+                bot_state['total_invested'] = round(sum(t['amount'] for t in _buys), 2)
+                bot_state['adjusted_invested'] = bot_state['total_invested']
+                bot_state['total_btc_bought'] = sum(t['btc'] for t in _buys)
+                bot_state['buy_count'] = len(_buys)
+                bot_state['total_sell_proceeds'] = round(sum(t['amount'] for t in _sells), 2)
+                bot_state['total_btc_sold'] = sum(t['btc'] for t in _sells)
+                bot_state['sell_count'] = len(_sells)
+                bot_state['cumulative_fees'] = round(sum(t.get('fee', 0.0) for t in _live), 2)
+                bot_state['last_trade_date'] = _live[-1]['date']
+                bot_state['last_sell_date'] = next(
+                    (t['date'] for t in reversed(_live) if t['type'] == 'sell'), '')
+                if len(_live) != len(_log):
+                    state_mod.write_trade_log(trade_log_path, _live)
+                print(f'[BOT] D3: kept {len(_live)} live trades; totals rebuilt from log.')
+            else:
+                # No live history at all — safe to start fresh.
+                state_mod.clear_trade_log(trade_log_path)
+                print('[BOT] D3: no live trades found; starting fresh.')
+        except Exception as e:
+            print(f'[BOT] D3: WARNING — sanitisation failed: {e}')
+        # Clear only the dry-run specific fields; live counters were rebuilt.
         bot_state['dry_run_btc'] = None
         bot_state['dry_run_cash'] = None
-        # D3-ext: Also clear trade_log.json to remove contaminated dry-run entries.
-        # The dashboard's D1 filter (dry_run=False check) handles this at read time,
-        # but cleaning the source file is the correct approach.
-        try:
-            state_mod.clear_trade_log(trade_log_path)
-        except Exception as e:
-            print(f'[BOT] D3: WARNING — failed to clear trade log: {e}')
-        print('[BOT] D3: State reset complete. Starting fresh with live data.')
+        bot_state['dry_run_sell_proceeds'] = None
+        bot_state['realized_price'] = None
+        bot_state['lth_realized_price'] = None
+        print('[BOT] D3: State sanitisation complete.')
 
     # ── -1. Kill Switch Check ──
     is_alive, kill_reason = ks_mod.check_kill_switch(kill_switch_path)
