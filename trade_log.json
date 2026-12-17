@@ -1094,5 +1094,15 @@
     "fee": 0.0,
     "dry_run": false,
     "reserve": 0.0
+  },
+  {
+    "date": "2026-12-17 13:17",
+    "type": "buy",
+    "amount": 900.0,
+    "btc": 0.00058736,
+    "price": 1532278.37,
+    "fee": 0.0,
+    "dry_run": false,
+    "reserve": 0.0
   }
 ]
