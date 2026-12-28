@@ -1205,5 +1205,16 @@
     "fee": 0.0,
     "dry_run": false,
     "reserve": 0.0
+  },
+  {
+    "date": "2026-12-28 14:07",
+    "type": "buy",
+    "amount": 1000.0,
+    "btc": 0.00060623,
+    "price": 1649548.09,
+    "fee": 0.0,
+    "dry_run": false,
+    "reserve": 0.0,
+    "monday_boost": 1.2
   }
 ]
