@@ -1256,5 +1256,15 @@
     "fee": 0.0,
     "dry_run": false,
     "reserve": 0.0
+  },
+  {
+    "date": "2027-01-02 13:53",
+    "type": "buy",
+    "amount": 600.0,
+    "btc": 0.00037419,
+    "price": 1603448.76,
+    "fee": 0.0,
+    "dry_run": false,
+    "reserve": 0.0
   }
 ]
